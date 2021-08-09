@@ -36,5 +36,43 @@ And there you go!
 Now you have Appkit enabled in your project, but what can you do know? Appkit provides methods for the following tasks:
 
 * Fetch data from Ergo Explorer API
-* Interface with Ergo Node, both public and private methods
+* Interact with Ergo Node, both public and private methods
 * Helper methods to handle cryptographics like calculating PK addresses from secrets
+
+So it is up to your plans what you will use! That's why here is just a brief starter on these topics
+
+### Ergo Explorer API
+All data available on the [Ergo Explorer](https://explorer.ergoplatform.com/en/) is available through an API as well. Appkit ships with classes defining this API to use with [Retrofit](https://square.github.io/retrofit/). Get started with the following Kotlin code:
+
+    val retrofit = Retrofit.Builder()
+                .baseUrl(RestApiErgoClient.defaultMainnetExplorerUrl)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+
+    val ergoApiService = retrofit.create(DefaultApi::class.java)
+
+You can call Explorer API methods on the ergoApiService now. Check out Retrofit's documentation on how to interact with it.
+
+### Interact with Ergo node
+While Ergo Explorer is a central service to request information without the need to have the full blockchain, an Ergo node is part of the decentralized blockchain network. The node offers methods to the public, for example submitting a new transaction, while there are also private methods for its owner only to be used with an API key. This methods can be accessed through a `BlockchainContext` that you can obtain with the following code:
+
+        val ergoClient = RestApiErgoClient.create(
+            nodeApiAddress,
+            NetworkType.MAINNET,
+            "", // for private methods, give API key here
+            RestApiErgoClient.defaultMainnetExplorerUrl
+        )
+        ergoClient.execute { ctx: BlockchainContext ->
+            // do something here with the blockchain context
+        }
+
+Of course, the most interesting part here is to sign and send transactions with smart contracts. 
+
+For just sending ERG, check out the [code used in the Android wallet](https://github.com/MrStahlfelge/ergo-wallet-android/blob/0e4e10d5ad18453ca43948514d73255c567fefd1/app/src/main/java/org/ergoplatform/android/ErgoFacade.kt#L86).
+
+An example for a very simple smart contract freezing an amount of ERG to not to be spent before some time expired can be found on [Appkit's main readme](https://github.com/ergoplatform/ergo-appkit/blob/develop/README.md#using-from-java).
+
+There is also a repo with two additional smart contract examples: [https://github.com/ergoplatform/ergoscript-by-example](https://github.com/ergoplatform/ergoscript-by-example).
+
+### Helper methods
+Appkit provides a lot of helper methods to ease a developer's life and not reinvent the wheel that already is in use. For example, you can construct an Ergo address from a mnemonic, or an ErgoTree from an address. Check out the following classes and their inline documentation: `Address`, `BoxOperations`, `ErgoProverBuilder`, `Mnemonic`, `Parameters`
