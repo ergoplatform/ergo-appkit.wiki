@@ -68,6 +68,8 @@ While Ergo Explorer is a central service to request information without the need
             // do something here with the blockchain context
         }
 
+How to obtain the node address? A few known peers [are listed on the node configuration file](https://github.com/ergoplatform/ergo/blob/e68ce6180b13bffb024cf9e26c7c16a7be70a22c/src/main/resources/mainnet.conf#L43). Make sure to use the correct port to connect to the node API, it is 9053 for Mainnet (e.g. http://213.239.193.208:9053/).
+
 Of course, the most interesting part here is to sign and send transactions with smart contracts. 
 
 For just sending ERG, check out the [code used in the Android wallet](https://github.com/MrStahlfelge/ergo-wallet-android/blob/0e4e10d5ad18453ca43948514d73255c567fefd1/app/src/main/java/org/ergoplatform/android/ErgoFacade.kt#L86).
