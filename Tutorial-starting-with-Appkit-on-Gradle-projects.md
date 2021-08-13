@@ -70,13 +70,19 @@ While Ergo Explorer is a central service to request information without the need
 
 How to obtain the node address? A few known peers [are listed on the node configuration file](https://github.com/ergoplatform/ergo/blob/e68ce6180b13bffb024cf9e26c7c16a7be70a22c/src/main/resources/mainnet.conf#L43). Make sure to use the correct port to connect to the node API, it is 9053 for Mainnet (e.g. http://213.239.193.208:9053/).
 
-Of course, the most interesting part here is to sign and send transactions with smart contracts. 
+Of course, the most interesting part here is to sign and send transactions with smart contracts. See below for examples.
 
-For just sending ERG, check out the [code used in the Android wallet](https://github.com/MrStahlfelge/ergo-wallet-android/blob/0e4e10d5ad18453ca43948514d73255c567fefd1/app/src/main/java/org/ergoplatform/android/ErgoFacade.kt#L86).
+### Helper methods
+Appkit provides a lot of helper methods to ease a developer's life and not reinvent the wheel that already is in use. For example, you can construct an Ergo address from a mnemonic, or an ErgoTree from an address. Check out the following classes and their inline documentation: `Address`, `BoxOperations`, `ErgoProverBuilder`, `Mnemonic`, `Parameters`
+
+## Examples
+
+These examples will help you starting off and understanding the concepts better.
+
+For sending ERG, check out the [code used in the Android wallet](https://github.com/MrStahlfelge/ergo-wallet-android/blob/0e4e10d5ad18453ca43948514d73255c567fefd1/app/src/main/java/org/ergoplatform/android/ErgoFacade.kt#L86).
 
 An example for a very simple smart contract freezing an amount of ERG to not to be spent before some time expired can be found on [Appkit's main readme](https://github.com/ergoplatform/ergo-appkit/blob/develop/README.md#using-from-java).
 
 There is also a repo with two additional smart contract examples (not using Appkit): [https://github.com/ergoplatform/ergoscript-by-example](https://github.com/ergoplatform/ergoscript-by-example).
 
-### Helper methods
-Appkit provides a lot of helper methods to ease a developer's life and not reinvent the wheel that already is in use. For example, you can construct an Ergo address from a mnemonic, or an ErgoTree from an address. Check out the following classes and their inline documentation: `Address`, `BoxOperations`, `ErgoProverBuilder`, `Mnemonic`, `Parameters`
+How you can mint new tokens can be seen in [ergo-dex repo](https://github.com/ergoplatform/ergo-dex/blob/50596a92a465f52904b5d8015e8ae0d62e414176/src/main/scala-2.12/org/ergoplatform/dex/commands/IssueTokenCmd.scala).
