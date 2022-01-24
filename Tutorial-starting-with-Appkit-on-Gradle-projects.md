@@ -10,9 +10,9 @@ The first step is setting up a plain Gradle project. How exactly this is done de
 
 When that is done, you will find one or more `build.gradle` files that define parameters of your project, most important the libraries your project depends on. Search for a `dependencies` block (for Android, it is in `app/build.gradle`, for Spring in the root-level file). You need to to add appkit here. Don't get confused with the `dependencies` block inside `buildscripts`, that's not for the project dependencies, but for dependencies Gradle needs to build the project.
 
-For **desktop and server-side applications**, it is just one line to add. At the day of writing, you should use the latest Snapshot build `develop-a47bd4e8-SNAPSHOT` to get the latest improvements:
+For **desktop and server-side applications**, it is just one line to add.
 
-    implementation ('org.ergoplatform:ergo-appkit_2.11:develop-a47bd4e8-SNAPSHOT')
+    implementation ('org.ergoplatform:ergo-appkit_2.11:4.0.6')
 
 When you resync your project now, Gradle fetches Appkit and all needed libraries and add them to your classpath.
 
@@ -22,7 +22,7 @@ Make sure core libary desugaring is enabled by checking if the app's `build.grad
 
 Additionally, you have to tell gradle to exclude the libraries that are not compatible with Android, but to use compatible versions instead. That is done by changing the line above like this:
 
-    implementation ('org.ergoplatform:ergo-appkit_2.11:develop-a47bd4e8-SNAPSHOT') {
+    implementation ('org.ergoplatform:ergo-appkit_2.11:4.0.6') {
         exclude group: 'org.bouncycastle', module: 'bcprov-jdk15on'
         exclude group: 'org.bitbucket.inkytonik.kiama', module: 'kiama_2.11'
     }
