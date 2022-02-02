@@ -86,3 +86,5 @@ An example for a very simple smart contract freezing an amount of ERG to not to 
 There is also a repo with two additional smart contract examples (not using Appkit): [https://github.com/ergoplatform/ergoscript-by-example](https://github.com/ergoplatform/ergoscript-by-example).
 
 How you can mint new tokens can be seen in [ergo-dex repo](https://github.com/ergoplatform/ergo-dex/blob/50596a92a465f52904b5d8015e8ae0d62e414176/src/main/scala-2.12/org/ergoplatform/dex/commands/IssueTokenCmd.scala).
+
+[ErgoPay Server example](https://github.com/MrStahlfelge/ergopay-server-example/blob/master/src/main/java/org/ergoplatform/ergopay/ErgoPaySampleController.java) builds transactions for minting and burning token and spending a specific box.
