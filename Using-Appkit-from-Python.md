@@ -153,3 +153,48 @@ print(get_base64_reduced_tx(ReducedRoundTripExecutor("3Wwxnaem5ojTfp91qfLw3Y4Sr7
 jpype.shutdownJVM()
 ```
 
+### Minting a token
+
+For minting a token, you can make use of your knowledge gained above and by using `Boxoperations.mintTokenToContractTxUnsigned()`.
+This method takes another lambda for building the actual token, so this time we need two helper classes.
+
+Building the token itself is easy: Eip4TokenBuilder provides all necessary methods to hide away complexity.
+
+```
+from org.ergoplatform.appkit.impl import Eip4TokenBuilder
+
+
+# helper class for next executor
+@JImplements(java.util.function.Function)
+class TokenBuilder(object):
+    @JOverride
+    def apply(self, token_id):
+        # other possible method: buildNftAudioToken with same parameters
+        return Eip4TokenBuilder.buildNftPictureToken(token_id,
+                                                     1,  # amount to issue
+                                                     "Picture token",  # name
+                                                     "Description",
+                                                     0,  # decimals - should be 0 for NFT
+                                                     bytearray(),  # sha256 hash TODO fill yourself
+                                                     "ipfs://..."  # link to image content (can be https as well)
+                                                     )
+
+
+# this executor mints a token
+@JImplements(java.util.function.Function)
+class MintTokenExecutor(object):
+    def __init__(self, address):
+        self.address = address
+
+    @JOverride
+    def apply(self, blockchain_context):
+        round_trip_address = self.address
+        unsigned_tx = BoxOperations.createForSender(Address.create(round_trip_address),
+                                                    blockchain_context).withAmountToSpend(
+            1000 * 1000).mintTokenToContractTxUnsigned(Address.create(round_trip_address).toErgoContract(),
+                                                       TokenBuilder())
+        return blockchain_context.newProverBuilder().build().reduce(unsigned_tx, 0)
+
+
+print(get_base64_reduced_tx(MintTokenExecutor("3Wwxnaem5ojTfp91qfLw3Y4Sr7ZWVcLPvYSzTsZ4LKGcoxujbxd3")))
+```
