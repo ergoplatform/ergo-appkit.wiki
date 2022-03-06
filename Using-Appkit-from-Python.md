@@ -21,7 +21,7 @@ from jpype.types import *
 
 # Launch the JVM
 jpype.startJVM()
-# Add Appkit fat jar to JVM claspath
+# Add Appkit fat jar to JVM classpath
 jpype.addClassPath("ergo-appkit-fat-jar.jar")
 
 import java.lang
@@ -135,10 +135,6 @@ class RoundTripExecutor(object):
         unsigned_tx = BoxOperations.createForSender(Address.create(round_trip_address), blockchaincontext).withAmountToSpend(
             1000 * 1000 * 1000).putToContractTxUnsigned(Address.create(round_trip_address).getErgoContract())
         return blockchaincontext.newProverBuilder().build().reduce(unsigned_tx, 0)
-
-
-# this executor mints a token
-# TODO
 
 
 def get_base64_reduced_tx(executor):
