@@ -93,3 +93,62 @@ Internally, lambda functions in Java are nothing more than an anonymous class im
 So to adapt this construct into Python, we need to define such a class implementing this interface. JPype provides
 special annotations for this:
 
+    @JImplements(java.util.function.Function)
+    class BlockchainContextExecutor(object):
+
+        @JOverride
+        def apply(self, blockchain_context):
+            # use blockchain_context here
+            return something
+
+Putting this all together, we can use the following code to construct and a 1 ERG roundtrip transaction, convert it
+into a `ReducedTransaction` and use Python features for Base64 encoding:
+
+```
+import base64
+from jpype import JImplements, JOverride
+
+# Enable Java imports
+import jpype.imports
+
+# Pull in types
+from jpype.types import *
+
+# Launch the JVM
+jpype.startJVM()
+jpype.addClassPath("ergo-appkit-fat-jar.jar")
+
+import java.lang
+
+from org.ergoplatform.appkit import RestApiErgoClient, NetworkType, BoxOperations, Address
+
+
+# this executor sends a 1 ERG roundtrip
+@JImplements(java.util.function.Function)
+class RoundTripExecutor(object):
+    def __init__(self, address):
+        self.address = address
+
+    @JOverride
+    def apply(self, blockchaincontext):
+        round_trip_address = self.address
+        unsigned_tx = BoxOperations.createForSender(Address.create(round_trip_address), blockchaincontext).withAmountToSpend(
+            1000 * 1000 * 1000).putToContractTxUnsigned(Address.create(round_trip_address).getErgoContract())
+        return blockchaincontext.newProverBuilder().build().reduce(unsigned_tx, 0)
+
+
+# this executor mints a token
+# TODO
+
+
+def get_base64_reduced_tx(executor):
+    network_type = NetworkType.TESTNET
+    node_client = RestApiErgoClient.create("http://213.239.193.208:9052/", network_type, "",
+                                           RestApiErgoClient.getDefaultExplorerUrl(network_type))
+    reduced_tx = node_client.execute(executor)
+    return base64.urlsafe_b64encode(reduced_tx.toBytes()).decode('utf-8')
+
+
+print(get_base64_reduced_tx(RoundTripExecutor("3Wwxnaem5ojTfp91qfLw3Y4Sr7ZWVcLPvYSzTsZ4LKGcoxujbxd3")))
+jpype.shutdownJVM()
+```
