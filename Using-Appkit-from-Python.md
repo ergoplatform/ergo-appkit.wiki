@@ -8,7 +8,7 @@ Install jpype in your Python environment by typing
 
 (or pip3 when using Python3).
 
-For Appkit to work on your system, you'll need a JDK8 or JDK11 installed and you need the appkit "fat jar", that means a jar containing all dependencies to add to your project.
+For Appkit to work on your system, you'll need a JDK8 or JDK11 installed and you need the appkit "fat jar", that means a jar containing all dependencies to add to your project. ([How to build the fat jar](https://github.com/ergoplatform/ergo-appkit#building-the-appkit-jar-file))
 
 The general wrapper for your Python code is then something like this:
 
