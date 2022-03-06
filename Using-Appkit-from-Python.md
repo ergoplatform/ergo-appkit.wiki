@@ -198,3 +198,6 @@ class MintTokenExecutor(object):
 
 print(get_base64_reduced_tx(MintTokenExecutor("3Wwxnaem5ojTfp91qfLw3Y4Sr7ZWVcLPvYSzTsZ4LKGcoxujbxd3")))
 ```
+
+### Please note
+This guide makes use of some helper methods that were added after the latest appkit release. To follow it, you can use [this fat jar](http://golfgl.de/ergo-appkit-eip4token-58472769-SNAPSHOT.jar) until next appkit version is released.
