@@ -61,7 +61,7 @@ Let's take a look on how to construct an ergo transaction in Appkit. In Java thi
                 "",
                 RestApiErgoClient.getDefaultExplorerUrl(networkType)
         ).execute(ctx -> {
-            ErgoTreeContract contract = recipient.getErgoContract();
+            ErgoTreeContract contract = recipient.toErgoContract();
             UnsignedTransaction unsignedTransaction = BoxOperations.createForSender(sender)
                     .withAmountToSpend(amountToSend)
                     .putToContractTxUnsigned(ctx, contract);
@@ -69,7 +69,6 @@ Let's take a look on how to construct an ergo transaction in Appkit. In Java thi
             // reduce the transaction for use with ErgoPay
             return ctx.newProverBuilder().build().reduce(unsignedTransaction, 0);
         });
-    }
 
 How to translate this to Python?
 
@@ -85,7 +84,7 @@ Constructing the `ErgoClient` is also a straightforward copy from the Java code:
 
 To execute code within a `BlockchainContext`, a lambda function is used within Java:
 
-    ergoCliebt.execute(ctx -> {
+    ergoClient.execute(ctx -> {
         // ....
         });
 
@@ -102,7 +101,8 @@ special annotations for this:
             return something
 
 Putting this all together, we can use the following code to construct and a 1 ERG roundtrip transaction, convert it
-into a `ReducedTransaction` and use Python features for Base64 encoding:
+into a `ReducedTransaction` and use Python features for Base64 encoding. This way, we've built the juicy part of an
+ErgoPay Request in Python.
 
 ```
 import base64
@@ -125,16 +125,17 @@ from org.ergoplatform.appkit import RestApiErgoClient, NetworkType, BoxOperation
 
 # this executor sends a 1 ERG roundtrip
 @JImplements(java.util.function.Function)
-class RoundTripExecutor(object):
+class ReducedRoundTripExecutor(object):
     def __init__(self, address):
         self.address = address
 
     @JOverride
-    def apply(self, blockchaincontext):
+    def apply(self, blockchain_context):
         round_trip_address = self.address
-        unsigned_tx = BoxOperations.createForSender(Address.create(round_trip_address), blockchaincontext).withAmountToSpend(
-            1000 * 1000 * 1000).putToContractTxUnsigned(Address.create(round_trip_address).getErgoContract())
-        return blockchaincontext.newProverBuilder().build().reduce(unsigned_tx, 0)
+        unsigned_tx = BoxOperations.createForSender(Address.create(round_trip_address),
+                                                    blockchain_context).withAmountToSpend(
+            1000 * 1000 * 1000).putToContractTxUnsigned(Address.create(round_trip_address).toErgoContract())
+        return blockchain_context.newProverBuilder().build().reduce(unsigned_tx, 0)
 
 
 def get_base64_reduced_tx(executor):
@@ -145,6 +146,10 @@ def get_base64_reduced_tx(executor):
     return base64.urlsafe_b64encode(reduced_tx.toBytes()).decode('utf-8')
 
 
-print(get_base64_reduced_tx(RoundTripExecutor("3Wwxnaem5ojTfp91qfLw3Y4Sr7ZWVcLPvYSzTsZ4LKGcoxujbxd3")))
+# print base64 url encoded reduced transaction - this is the most interesting part of an ErgoPay request
+print(get_base64_reduced_tx(ReducedRoundTripExecutor("3Wwxnaem5ojTfp91qfLw3Y4Sr7ZWVcLPvYSzTsZ4LKGcoxujbxd3")))
+
+
 jpype.shutdownJVM()
 ```
+
