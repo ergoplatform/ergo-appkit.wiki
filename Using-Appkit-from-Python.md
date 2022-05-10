@@ -8,7 +8,7 @@ Install jpype in your Python environment by typing
 
 (or pip3 when using Python3).
 
-For Appkit to work on your system, you'll need a JDK8 or JDK11 installed and you need the appkit "fat jar", that means a jar containing all dependencies to add to your project. ([How to build the fat jar](https://github.com/ergoplatform/ergo-appkit#building-the-appkit-jar-file))
+For Appkit to work on your system, you'll need a JDK8 or JDK11 installed and you need the appkit "fat jar", that means a jar containing all dependencies to add to your project. You can find this jar on the releases page or build it yourself. ([How to build the fat jar](https://github.com/ergoplatform/ergo-appkit#building-the-appkit-jar-file))
 
 The general wrapper for your Python code is then something like this:
 
@@ -200,4 +200,4 @@ print(get_base64_reduced_tx(MintTokenExecutor("3Wwxnaem5ojTfp91qfLw3Y4Sr7ZWVcLPv
 ```
 
 ### Please note
-This guide makes use of some helper methods that were added after the latest appkit release. To follow it, you can use [this fat jar](http://golfgl.de/ergo-appkit-eip4token-58472769-SNAPSHOT.jar) until next appkit version is released.
+You can find published Python artifacts here https://github.com/ergo-pad/ergo-python-appkit
